@@ -5,7 +5,7 @@ export const SITE_URL = "https://seedigitall.github.io/";
 
 export const SISTEMA = {
   nombre: "Sistema SEEdigital",
-  precio: "$3.000.000",
+  precio: "$2.000.000",
   tipo: "al mes",
   resumen: "Un solo sistema integrado: contenido + pauta + conversación por WhatsApp. Sin paquetes ni partes sueltas.",
   incluye: [
