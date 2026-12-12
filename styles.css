@@ -107,3 +107,6 @@ body::before{content:'';position:fixed;inset:0;z-index:9;background:url('data:im
 .hero{min-height:0}
 footer{padding-bottom:104px}
 @media(max-width:760px){.wa-float{width:50px;height:50px;right:14px;bottom:14px}.wa-float svg{width:26px;height:26px}}
+/* Eduar 2026-12-11: textos descriptivos en negrita */
+body{font-weight:600}
+p,li,.caption,.lede,.proof{font-weight:600}
