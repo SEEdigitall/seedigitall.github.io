@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portafolio 2026 — Eduar Espitia · SEEdigital</title>
 <meta name="description" content="Portafolio 2026 de Eduar Espitia (SEEdigital): producción audiovisual, contenido y Meta Ads. Caso Yamaha Motoauto.">
-<meta name="robots" content="noindex, nofollow">
+
 <link rel="icon" href="SEE.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -83,46 +83,9 @@
   .v-caption .views{justify-content:center}
   @media(max-width:760px){.metrics{grid-template-columns:1fr 1fr}.feat{grid-template-columns:1fr}.vcard{width:158px}.icard{width:208px}.bar-row{grid-template-columns:96px 1fr 52px}}
   @media(prefers-reduced-motion:reduce){.track{animation:none}}
-#gate{display:none}
-  html.locked #gate{display:flex;position:fixed;inset:0;z-index:999;background:#0d1117;align-items:center;justify-content:center;padding:20px}
-
-
-
-
-
-
-
-
-
 </style>
-<script>if(sessionStorage.getItem('pf_ok')!=='1'){document.documentElement.classList.add('locked')}</script>
 </head>
 <body>
-<div id="gate" role="dialog" aria-label="Acceso al portafolio">
-  <form class="gate-card" id="gate-form">
-    <div class="logo">SEE<span style="color:var(--cyan)">digital</span> · Portafolio</div>
-    <p>Esta página está en ajuste. Ingresa el código de acceso para verla.</p>
-    <input id="gate-code" type="password" inputmode="numeric" autocomplete="off" placeholder="Código" aria-label="Código de acceso">
-    <button type="submit">Entrar</button>
-    <div class="gate-err" id="gate-err"></div>
-  </form>
-</div>
-<script>
-(function(){
-  var HASH='d54123de468bd42ea00dafbd777f85fe5fa1ff6404d9838c007953c25c92a1c5';
-  function unlock(){document.documentElement.classList.remove('locked');sessionStorage.setItem('pf_ok','1');}
-  if(!document.documentElement.classList.contains('locked')){sessionStorage.setItem('pf_ok','1');}
-  document.getElementById('gate-form').addEventListener('submit',function(e){
-    e.preventDefault();
-    var v=document.getElementById('gate-code').value.trim();
-    crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(function(buf){
-      var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
-      if(hex===HASH){unlock();}
-      else{document.getElementById('gate-err').textContent='Código incorrecto. Intenta de nuevo.';}
-    });
-  });
-})();
-</script>
 <div class="col">
   <div class="topbar"><b>SEEdigital®</b><span>Portafolio — 2026</span><a href="index.html">Inicio ↗</a></div>
   <div class="cover">
