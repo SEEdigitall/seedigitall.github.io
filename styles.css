@@ -103,3 +103,7 @@ body::before{content:'';position:fixed;inset:0;z-index:9;background:url('data:im
 .proof strong{font-size:1.02rem}
 #portafolio{padding-top:1.6rem}
 @media(max-width:760px){.proof{flex-wrap:wrap;white-space:normal}}
+/* Responsive Eduar 2026-12-11: sin hueco en hero, flotante no tapa pie */
+.hero{min-height:0}
+footer{padding-bottom:104px}
+@media(max-width:760px){.wa-float{width:50px;height:50px;right:14px;bottom:14px}.wa-float svg{width:26px;height:26px}}
