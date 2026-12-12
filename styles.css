@@ -97,3 +97,9 @@ body::before{content:'';position:fixed;inset:0;z-index:9;background:url('data:im
 .vol-btn.on .vol-x{display:none}
 .views-chart{width:100%;height:auto;margin-top:18px}
 @media(max-width:640px){.mq-card{width:158px}}
+/* Ajuste Eduar 2026-12-11: proof en una linea pequena, portafolio pegado al hero */
+.hero{padding-bottom:1.4rem}
+.proof{flex-direction:row;flex-wrap:nowrap;align-items:baseline;justify-content:flex-start;text-align:left;gap:6px 22px;font-size:.86rem;white-space:nowrap}
+.proof strong{font-size:1.02rem}
+#portafolio{padding-top:1.6rem}
+@media(max-width:760px){.proof{flex-wrap:wrap;white-space:normal}}
