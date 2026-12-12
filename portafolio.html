@@ -93,6 +93,7 @@
 
 
 
+
 </style>
 <script>if(sessionStorage.getItem('pf_ok')!=='1'){document.documentElement.classList.add('locked')}</script>
 </head>
@@ -314,6 +315,46 @@ const sio = new IntersectionObserver(entries => {
   });
 }, {threshold: 0.25});
 document.querySelectorAll('.stats-band').forEach(el => sio.observe(el));
+</script>
+<script>function makeDraggable(track){
+  let dragging=false,startX=0,baseX=0,curX=0,resumeTimer=null;
+  const half=()=>track.scrollWidth/2;
+  const norm=x=>{const h=half();x=x%h;if(x>0)x-=h;return x};
+  track.style.cursor='grab';track.style.touchAction='pan-y';
+  track.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button'))return;
+    dragging=true;startX=e.clientX;
+    const m=new DOMMatrixReadOnly(getComputedStyle(track).transform);
+    baseX=curX=m.m41;
+    track.style.animation='none';
+    track.style.transform=`translateX(${curX}px)`;
+    track.style.cursor='grabbing';
+    clearTimeout(resumeTimer);
+    track.setPointerCapture(e.pointerId);
+  });
+  track.addEventListener('pointermove',e=>{
+    if(!dragging)return;
+    curX=norm(baseX+(e.clientX-startX));
+    track.style.transform=`translateX(${curX}px)`;
+  });
+  const end=()=>{
+    if(!dragging)return;dragging=false;track.style.cursor='grab';
+    resumeTimer=setTimeout(()=>{
+      const dur=parseFloat(getComputedStyle(track).getPropertyValue('--dur'))||60;
+      const rev=track.classList.contains('rev');
+      let progress=-curX/half();
+      if(rev)progress=1-progress;
+      track.style.transform='';
+      track.style.animation='';
+      track.style.animationDelay=(-progress*dur)+'s';
+    },3000);
+  };
+  track.addEventListener('pointerup',end);
+  track.addEventListener('pointercancel',end);
+  track.addEventListener('click',e=>{if(Math.abs(curX-baseX)>6){e.preventDefault();e.stopPropagation()}},true);
+}
+
+document.querySelectorAll('.track').forEach(makeDraggable);
 </script>
 </body>
 </html>
